@@ -1,5 +1,6 @@
-class supaidauen_passthrough_VAE:
+from random import random
 
+class supaidauen_passthrough_VAE:
   def __init__(self):
     pass
   @classmethod
@@ -32,26 +33,49 @@ class supaidauen_passthrough_IMAGE:
     return {
       "required": {
       "image": ('IMAGE',)
-      },
-      "optional":{
+      }
+    }
+  #
+  @classmethod
+  def IS_CHANGED(s, **kwargs):
+    return True
+  #
+  @classmethod
+  def VALIDATE_INPUTS(s, image):
+    return True
+  #
+  RETURN_TYPES = ("IMAGE", )
+  FUNCTION = "doit"
+  CATEGORY = "supaidauen/Util"
+  #
+  def doit(self, image):
+    return(image)
+
+class supaidauen_passthrough_PROMPT:
+  def __init__(self):
+    pass
+  @classmethod
+  def INPUT_TYPES(s):
+    return {
+      "required": {
       "prompt": ('STRING',)
       }
     }
   #
   @classmethod
-  def IS_CHANGED(s, image, prompt):
-    return True
+  def IS_CHANGED(s, **kwargs):
+    return random()
   #
   @classmethod
   def VALIDATE_INPUTS(s, **kwargs):
     return True
   #
-  RETURN_TYPES = ("IMAGE", "STRING" )
+  RETURN_TYPES = ("STRING", )
   FUNCTION = "doit"
   CATEGORY = "supaidauen/Util"
   #
-  def doit(self, image, prompt):
-    return(image, prompt)
+  def doit(self, prompt):
+    return(prompt)
 
 class supaidauen_passthrough_LATENT:
   def __init__(self):
