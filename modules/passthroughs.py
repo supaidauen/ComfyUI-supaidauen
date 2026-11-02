@@ -49,7 +49,7 @@ class supaidauen_passthrough_IMAGE:
   CATEGORY = "supaidauen/Util"
   #
   def doit(self, image):
-    return(image)
+    return(image,)
 
 class supaidauen_passthrough_PROMPT:
   def __init__(self):
@@ -75,7 +75,7 @@ class supaidauen_passthrough_PROMPT:
   CATEGORY = "supaidauen/Util"
   #
   def doit(self, prompt):
-    return(prompt)
+    return(prompt,)
 
 class supaidauen_passthrough_LATENT:
   def __init__(self):
