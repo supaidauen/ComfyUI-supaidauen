@@ -26,6 +26,7 @@ from .modules.universal_tiled_sampler import *
 from .modules.random_prompt_text import *
 from .modules.image_tools import *
 
+
 MAX_RESOLUTION = nodes.MAX_RESOLUTION
 
 class supaidauen_Integer:
