@@ -256,3 +256,97 @@ class supaidauen_KREA_Masker:
             multiplier,):
     rebalance = f"{value01},{value02},{value03},{value04},{value05},{value06},{value07},{value08},{value09},{value10},{value11},{value12}"
     return (rebalance,multiplier )
+
+class I2VAtoRef2VA:
+  @classmethod
+  def INPUT_TYPES(cls):
+    return {
+        "required": {
+            "i2va_prompt": ("STRING", {"multiline": True, "default": ""}),
+            "subject_name": ("STRING", {"default": "C4rla"}),
+            "picture_tag": ("STRING", {"default": "<Picture 1>"}),
+            "anchor_first_frame": ("BOOLEAN", {"default": True}),
+        }
+    }
+
+  RETURN_TYPES = ("STRING",)
+  RETURN_NAMES = ("ref2va_prompt",)
+  FUNCTION = "convert"
+  CATEGORY = "MiniMax/Prompting"
+
+  def convert(self, i2va_prompt, subject_name, picture_tag, anchor_first_frame):
+    # 1. Extract the 3 base sections using regex
+    desc_match = re.search(
+      r"integrated_multimodal_description:\s*(.*?)(?=\n\s*overall_soundscape:|\Z)",
+      i2va_prompt,
+      re.DOTALL | re.IGNORECASE,
+    )
+    sound_match = re.search(
+      r"overall_soundscape:\s*(.*?)(?=\n\s*non_diegetic_music:|\Z)",
+      i2va_prompt,
+      re.DOTALL | re.IGNORECASE,
+    )
+    music_match = re.search(
+      r"non_diegetic_music:\s*(.*)",
+      i2va_prompt,
+      re.DOTALL | re.IGNORECASE,
+    )
+
+    raw_desc = desc_match.group(1).strip() if desc_match else i2va_prompt.strip()
+    soundscape = sound_match.group(1).strip() if sound_match else "Natural ambient audio."
+    music = music_match.group(1).strip() if music_match else "N/A"
+
+    # 2. Separate the character intro sentence from the action sentences
+    # Assumes the first sentence introduces the subject (e.g., "[Shot 1] C4rla, <Picture 1>, a pale 13-year-old...")
+    clean_desc = re.sub(r"^\[Shot\s*\d+\]\s*", "", raw_desc, flags=re.IGNORECASE)
+    sentences = re.split(r"(?<=[.!?])\s+", clean_desc, maxsplit=1)
+    
+    intro_sentence = sentences[0]
+    action_body = sentences[1] if len(sentences) > 1 else ""
+
+    # Clean up tags inside the subject definition so it reads naturally
+    subj_desc = intro_sentence.replace(picture_tag, "").replace(" ,", ",").strip(" .")
+    subj_desc = re.sub(r"\s{2,}", " ", subj_desc)
+
+    # Replace subject name with <Subject 1> in the action body
+    if subject_name:
+      action_body = re.sub(
+        rf"\b{re.escape(subject_name)}\b", "<Subject 1>", action_body
+      )
+
+    # 3. Build the 6 Ref2VA sections
+    subject_definitions = f"<Subject 1>: {subj_desc}, sourced from {picture_tag}."
+
+    summary = (
+      f"In a single continuous shot, <Subject 1> performs the described actions "
+      f"while maintaining the composition and appearance established in {picture_tag}."
+    )
+
+    retention_analysis = (
+      f"From {picture_tag}, retain the exact appearance, clothing, proportions, "
+      f"and hairstyle of <Subject 1>, along with the background environment, lighting, "
+      f"and camera framing."
+    )
+
+    anchor_line = (
+      f"The shot begins from {picture_tag} in a continuous shot, maintaining the "
+      f"initial composition, lighting, and exact appearance of <Subject 1> without "
+      f"cuts or camera angle changes. "
+      if anchor_first_frame
+      else ""
+    )
+
+    detailed_description = f"[Shot 1] {anchor_line}{action_body}".strip()
+
+    ref2va_output = (
+      f"subject_definitions:\n{subject_definitions}\n\n"
+      f"summary:\n{summary}\n\n"
+      f"retention_analysis:\n{retention_analysis}\n\n"
+      f"detailed_description:\n{detailed_description}\n\n"
+      f"overall_soundscape:\n{soundscape}\n\n"
+      f"non_diegetic_music:\n{music}"
+    )
+
+    return (ref2va_output,)
+
+

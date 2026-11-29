@@ -176,6 +176,7 @@ NODE_CLASS_MAPPINGS = {
   "Supaidauen_KREA_Masker": supaidauen_KREA_Masker,
   "UniversalTiledSampler": UniversalTiledSamplerNode,
   "RandomPromptText": RandomPromptText,
+  "I2VAtoRef2VA": I2VAtoRef2VA,
 }
 
 # A dictionary that contains the friendly/humanly readable titles for the nodes
@@ -212,4 +213,5 @@ NODE_DISPLAY_NAME_MAPPINGS = {
   "Supaidauen_KREA_Masker": "KREA Rebalance Widget",
   "UniversalTiledSampler": "Universal Tiled Sampler",
   "RandomPromptText": "Random Prompt Text (Seeded)",
+  "I2VAtoRef2VA": "MiniMax H3 I2VA to Ref2VA Converter",
 }
