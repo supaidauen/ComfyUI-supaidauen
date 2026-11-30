@@ -350,3 +350,40 @@ class I2VAtoRef2VA:
     return (ref2va_output,)
 
 
+class supaidauen_SplitTextToList:
+    """Split a multiline or single-line string on a delimiter into a list."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "text": ("STRING", {"multiline": True, "default": ""}),
+                "delimiter": ("STRING", {"multiline": False, "default": ","}),
+            },
+            "optional": {
+                "strip_whitespace": ("BOOLEAN", {"default": True}),
+                "remove_empty": ("BOOLEAN", {"default": True}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("list",)
+    OUTPUT_IS_LIST = (True,)
+    FUNCTION = "split"
+    CATEGORY = "text/processing"
+
+    def split(self, text, delimiter, strip_whitespace=True, remove_empty=True):
+        # Handle escape sequences typed into the delimiter box, e.g. "\n"
+        delimiter = delimiter.encode("utf-8").decode("unicode_escape")
+
+        if delimiter == "":
+            raise ValueError("Delimiter cannot be empty.")
+
+        parts = text.split(delimiter)
+
+        if strip_whitespace:
+            parts = [p.strip() for p in parts]
+        if remove_empty:
+            parts = [p for p in parts if p != ""]
+
+        return (parts,)

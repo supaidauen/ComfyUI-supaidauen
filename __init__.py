@@ -177,6 +177,7 @@ NODE_CLASS_MAPPINGS = {
   "UniversalTiledSampler": UniversalTiledSamplerNode,
   "RandomPromptText": RandomPromptText,
   "I2VAtoRef2VA": I2VAtoRef2VA,
+  "Supaidauen_SplitTextToList": supaidauen_SplitTextToList,
 }
 
 # A dictionary that contains the friendly/humanly readable titles for the nodes
@@ -214,4 +215,5 @@ NODE_DISPLAY_NAME_MAPPINGS = {
   "UniversalTiledSampler": "Universal Tiled Sampler",
   "RandomPromptText": "Random Prompt Text (Seeded)",
   "I2VAtoRef2VA": "MiniMax H3 I2VA to Ref2VA Converter",
+  "Supaidauen_SplitTextToList": "Split Text To List",
 }
