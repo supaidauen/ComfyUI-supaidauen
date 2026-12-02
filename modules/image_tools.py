@@ -218,7 +218,7 @@ class supaidauen_LoadImageFromPath_input:
     return {
       "required": {
         "image": ("STRING", {"default": "", "forceInput": True}),
-        "seed": ("INT", {"default": 0, "min": 0, "max": 0xffffffffffffffff})
+        "value": ("INT", {"default": 0, "min": 0, "max": 0xffffffffffffffff})
         }
     }
   #
